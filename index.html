@@ -839,6 +839,25 @@
       return element.innerHTML;
     }
 
+    function getLeaderboardCountdownText() {
+      const targetDate = new Date(2026, 10, 15);
+      targetDate.setHours(0, 0, 0, 0);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const daysRemaining = Math.round((targetDate - today) / 86400000);
+      if (daysRemaining > 1) return `in ${daysRemaining} days`;
+      if (daysRemaining === 1) return "in 1 day";
+      if (daysRemaining === 0) return "today";
+      return "November 15 has passed";
+    }
+
+    function updateLeaderboardCountdown() {
+      const countdown = document.getElementById("leaderboard-countdown");
+      if (countdown) countdown.textContent = getLeaderboardCountdownText();
+    }
+
+    window.setInterval(updateLeaderboardCountdown, 60000);
+
     function showHomeScreen() {
       paused = true;
       gameover = false;
@@ -883,6 +902,11 @@
               </div>
               <p class="changelog-intro">Choose from distinct arenas with new environmental hazards and survival challenges.</p>
 
+              <h3 class="changelog-section">UPCOMING UPDATE</h3>
+              <ul class="changelog-list">
+                <li><strong>Leaderboard refresh:</strong> November 15 (<span id="leaderboard-countdown">${getLeaderboardCountdownText()}</span>), together with some new updates.</li>
+              </ul>
+
               <h3 class="changelog-section">NEW WEAPON</h3>
               <ul class="changelog-list">
                 <li><strong>Katana:</strong> buy it from the shop and attack at close range with a curved slash arc. The hitbox follows the arc; it does not dash.</li>
@@ -926,6 +950,7 @@
         </div>
       `);
       panel.classList.add("home-panel");
+      updateLeaderboardCountdown();
 
       const nicknameInput = panel.querySelector("#nickname-input");
       panel.querySelectorAll("[data-leaderboard-difficulty]").forEach(button => {
