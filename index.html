@@ -148,7 +148,7 @@
       font-weight: bold;
     }
     .changelog-intro { margin: 0 0 12px; color: #cbd5c0; font-size: 12px; line-height: 1.45; }
-    .changelog-section { margin: 12px 0 5px; color: #a9ff62; font-size: 13px; font-weight: bold; letter-spacing: .5px; }
+    .changelog-section { margin: 12px 0 5px; color: #a9eaff; font-size: 13px; font-weight: bold; letter-spacing: .5px; }
     .changelog-list { margin: 5px 0 0; padding-left: 18px; color: #edf1e9; font-size: 12px; line-height: 1.45; }
     .changelog-list li { margin: 0 0 6px; }
     .changelog-list strong { color: #f5d741; }
@@ -161,19 +161,19 @@
     }
     .season-label {
       margin: 0 0 8px;
-      color: #a9ff62;
+      color: #a9eaff;
       font-size: 12px;
       font-weight: bold;
       letter-spacing: 2px;
-      text-shadow: 0 0 10px rgba(123, 255, 65, .35);
+      text-shadow: 0 0 10px rgba(130, 220, 255, .35);
     }
-    button[data-mode="Apocalypse"] {
-      color: #f6e8ff;
-      background: #54246b;
-      border-color: #c879ff;
+    button[data-mode="Frostfall"] {
+      color: #effaff;
+      background: #285a86;
+      border-color: #9ce8ff;
     }
-    button[data-mode="Apocalypse"]:hover:not(:disabled) {
-      background: #71328d;
+    button[data-mode="Frostfall"]:hover:not(:disabled) {
+      background: #397ca8;
     }
 
     h1, h2 { color: #f5d741; }
@@ -454,7 +454,7 @@
       return nickname;
     }
 
-    const leaderboardDifficulties = ["Very Easy", "Easy", "Medium", "Hard", "Impossible", "Apocalypse"];
+    const leaderboardDifficulties = ["Very Easy", "Easy", "Medium", "Hard", "Impossible", "Frostfall"];
     let selectedLeaderboardDifficulty = "Very Easy";
 
     function updateLeaderboardDifficultyTabs() {
@@ -576,8 +576,8 @@
       "Medium": { waveDuration: 13 },
       "Hard": { waveDuration: 9 },
       "Impossible": { waveDuration: 3 },
-      // Apocalypse is a special seasonal mode with its own leaderboard.
-      "Apocalypse": { waveDuration: 8 }
+      // Frostfall is a special seasonal mode with its own leaderboard.
+      "Frostfall": { waveDuration: 8 }
     };
 
     let selectedMode = "Medium";
@@ -588,7 +588,7 @@
       { id: "OG Map", title: "OG MAP", description: "The original Gloop Survival arena.", seasonal: false },
       { id: "Meteorite Mayhem", title: "METEORITE MAYHEM", description: "Meteorites target visible areas every 5 seconds.", seasonal: false },
       { id: "Antarctic Whiteout", title: "ANTARCTIC WHITEOUT", description: "Slippery movement and random 15-second blizzards.", seasonal: false },
-      { id: "Toxic Factory", title: "TOXIC FACTORY", description: "Seasonal map: toxic gas causes progressive suffocation.", seasonal: true }
+      { id: "Frostfall Snowfield", title: "FROSTFALL SNOWFIELD", description: "Seasonal winter arena with snowy ground and drifting snow.", seasonal: true }
     ];
 
     const bossHealthScaling = {
@@ -597,7 +597,7 @@
       "Medium": { firstPercent: 100, firstIncrement: 80 },
       "Hard": { firstPercent: 120, firstIncrement: 90 },
       "Impossible": { firstPercent: 150, firstIncrement: 100 },
-      "Apocalypse": { firstPercent: 170, firstIncrement: 110 }
+      "Frostfall": { firstPercent: 170, firstIncrement: 110 }
     };
 
     function getBossHealthPercent(bossNumber, mode = selectedMode) {
@@ -770,9 +770,9 @@
     let slashEffects = [];
     let coins = [];
     let cheeses = [];
-    let toxicTrails = [];
+    let iceTrails = [];
     let visualEffects = [];
-    let apocalypseTrailDamageCooldown = 0;
+    let iceSlipCooldown = 0;
     let runWeapons = [];
     let weaponLevels = {};
     let wave = 1;
@@ -839,25 +839,6 @@
       return element.innerHTML;
     }
 
-    function getLeaderboardCountdownText() {
-      const targetDate = new Date(2026, 10, 15);
-      targetDate.setHours(0, 0, 0, 0);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const daysRemaining = Math.round((targetDate - today) / 86400000);
-      if (daysRemaining > 1) return `in ${daysRemaining} days`;
-      if (daysRemaining === 1) return "in 1 day";
-      if (daysRemaining === 0) return "today";
-      return "November 15 has passed";
-    }
-
-    function updateLeaderboardCountdown() {
-      const countdown = document.getElementById("leaderboard-countdown");
-      if (countdown) countdown.textContent = getLeaderboardCountdownText();
-    }
-
-    window.setInterval(updateLeaderboardCountdown, 60000);
-
     function showHomeScreen() {
       paused = true;
       gameover = false;
@@ -886,25 +867,25 @@
 
           <div class="home-right-area">
             <div class="home-main">
-              <p class="season-label">SEASON 1: GLOOP APOCALYPSE</p>
+              <p class="season-label">SEASON 2: GLOOP FROSTFALL</p>
               <h1>GLOOP SURVIVAL</h1>
               <p>Survive the waves. Upgrade your weapons. Defeat the Gloops.</p>
               <div class="actions">
                 <button id="play-button">PLAY</button>
               </div>
-              <p class="version-label">v1.2.1</p>
+              <p class="version-label">v1.4.0</p>
             </div>
 
             <aside class="changelog-box" aria-label="Game changelog">
               <div class="changelog-heading">
                 <h2>📋 CHANGELOG</h2>
-                <span class="changelog-version">v1.2.1</span>
+                <span class="changelog-version">v1.4.0</span>
               </div>
               <p class="changelog-intro">Choose from distinct arenas with new environmental hazards and survival challenges.</p>
 
               <h3 class="changelog-section">UPCOMING UPDATE</h3>
               <ul class="changelog-list">
-                <li><strong>Leaderboard refresh:</strong> November 15 (<span id="leaderboard-countdown">${getLeaderboardCountdownText()}</span>), together with some new updates.</li>
+                <li><strong>Leaderboard refresh:</strong> November 15 (in 5 days), together with some new updates.</li>
               </ul>
 
               <h3 class="changelog-section">NEW WEAPON</h3>
@@ -935,7 +916,7 @@
 
               <h3 class="changelog-section">GAMEPLAY & CONTROLS</h3>
               <ul class="changelog-list">
-                <li><strong>Toxic trails:</strong> last 1.75 seconds and deal 3 damage per tick.</li>
+                <li><strong>Frostfall ice slime:</strong> icy patches cause sliding, making stopping and turning harder.</li>
                 <li><strong>Left-click:</strong> attacks with your primary weapon; aim with the mouse.</li>
                 <li><strong>Right-click:</strong> attacks with your secondary weapon, if equipped.</li>
                 <li><strong>Spacebar:</strong> performs a dash with a 20-second cooldown.</li>
@@ -943,14 +924,13 @@
                 <li><strong>Map selection:</strong> choose an arena after selecting difficulty.</li>
                 <li><strong>Meteorite Mayhem:</strong> circular warnings precede meteorite impacts; impacts damage players and enemies.</li>
                 <li><strong>Antarctic Whiteout:</strong> slower movement and random 15-second blizzards with lantern-like visibility.</li>
-                <li><strong>Toxic Factory:</strong> seasonal map with toxic gas and progressive suffocation damage that recovers gradually outside gas.</li>
+                <li><strong>Frostfall Snowfield:</strong> seasonal winter arena with snow and icy ground.</li>
               </ul>
             </aside>
           </div>
         </div>
       `);
       panel.classList.add("home-panel");
-      updateLeaderboardCountdown();
 
       const nicknameInput = panel.querySelector("#nickname-input");
       panel.querySelectorAll("[data-leaderboard-difficulty]").forEach(button => {
@@ -1048,31 +1028,30 @@
       </svg>`;
     }
 
-    function tutorialCorruptedGloopIcon() {
-      return `<svg viewBox="0 0 52 52" role="img" aria-label="Corrupted Gloop">
+    function tutorialFrostfallGloopIcon() {
+      return `<svg viewBox="0 0 52 52" role="img" aria-label="Frostfall Basic Gloop">
         <ellipse cx="26" cy="46" rx="18" ry="3" fill="#141914" opacity=".5"/>
-        <path d="M8 35 C7 22 13 12 25 10 C37 9 45 20 44 33 C43 43 34 46 24 45 C14 45 9 42 8 35 Z" fill="#5a286f" stroke="#a9ff48" stroke-width="3"/>
+        <path d="M8 35 C7 22 13 12 25 10 C37 9 45 20 44 33 C43 43 34 46 24 45 C14 45 9 42 8 35 Z" fill="#8ddff7" stroke="#f1fcff" stroke-width="3"/>
         <ellipse cx="18" cy="25" rx="4" ry="5" fill="#fff"/><ellipse cx="31" cy="25" rx="4" ry="5" fill="#fff"/>
         <circle cx="19" cy="26" r="2" fill="#141914"/><circle cx="30" cy="26" r="2" fill="#141914"/>
-        <text x="26" y="40" font-size="14" text-anchor="middle" fill="#baff65">☣</text>
+        <text x="26" y="40" font-size="14" text-anchor="middle" fill="#eafaff">❄</text>
       </svg>`;
     }
 
     function tutorialToxicTrailIcon() {
-      return `<svg viewBox="0 0 52 52" role="img" aria-label="Toxic trail">
-        <ellipse cx="26" cy="28" rx="22" ry="13" fill="#9bff43" opacity=".65" stroke="#c7ff75" stroke-width="2"/>
-        <ellipse cx="15" cy="19" rx="7" ry="4" fill="#9bff43" opacity=".8"/>
-        <ellipse cx="37" cy="37" rx="8" ry="4" fill="#9bff43" opacity=".8"/>
-        <text x="26" y="33" font-size="17" text-anchor="middle" fill="#355b17">☣</text>
+      return `<svg viewBox="0 0 52 52" role="img" aria-label="Slippery ice slime">
+        <ellipse cx="26" cy="28" rx="22" ry="13" fill="#b9f2ff" opacity=".72" stroke="#e8fbff" stroke-width="2"/>
+        <ellipse cx="15" cy="19" rx="7" ry="4" fill="#b9f2ff" opacity=".8"/>
+        <ellipse cx="37" cy="37" rx="8" ry="4" fill="#b9f2ff" opacity=".8"/>
+        <text x="26" y="33" font-size="17" text-anchor="middle" fill="#327ca0">❄</text>
       </svg>`;
     }
 
     function tutorialCandyCaneIcon() {
-      return `<svg viewBox="0 0 52 52" role="img" aria-label="Candy cane pickup">
-        <g transform="rotate(-28 26 26)" fill="none" stroke-linecap="round">
-          <path d="M18 43 V17 A9 9 0 0 1 36 17 V20" stroke="#fff7ed" stroke-width="12"/>
-          <path d="M18 43 V17 A9 9 0 0 1 36 17 V20" stroke="#e63848" stroke-width="5" stroke-dasharray="7 7"/>
-        </g>
+      return `<svg viewBox="0 0 52 52" role="img" aria-label="Frostfall present">
+        <rect x="8" y="18" width="36" height="27" rx="3" fill="#e84458" stroke="#fff3e8" stroke-width="2"/>
+        <rect x="22" y="18" width="8" height="27" fill="#f6d64a"/><rect x="8" y="28" width="36" height="7" fill="#f6d64a"/>
+        <path d="M26 18 C8 18 8 5 18 5 C23 5 26 13 26 18 M26 18 C44 18 44 5 34 5 C29 5 26 13 26 18" fill="#f6d64a" stroke="#fff3e8" stroke-width="2"/>
       </svg>`;
     }
 
@@ -1124,12 +1103,12 @@
             <div class="tutorial-card"><div class="tutorial-sprite tutorial-pickup">🧲</div><div><strong>Magnetism Potion (M)</strong><span>Press M to greatly increase coin magnetism for 2 seconds. Has a 40-second cooldown.</span></div></div>
           </div>
 
-          <h2>☣️ Apocalypse Mode</h2>
-          <p class="tutorial-intro">Look out for these special visuals in Apocalypse mode.</p>
+          <h2>❄️ Frostfall Mode</h2>
+          <p class="tutorial-intro">Watch out for slippery ice slime and Frostfall presents.</p>
           <div class="tutorial-grid">
-            <div class="tutorial-card"><div class="tutorial-sprite">${tutorialCorruptedGloopIcon()}</div><div><strong>Corrupted Gloop</strong><span>Basic Gloops turn purple with a toxic symbol and leave toxic trails.</span></div></div>
-            <div class="tutorial-card"><div class="tutorial-sprite">${tutorialToxicTrailIcon()}</div><div><strong>Toxic Trail</strong><span>Green toxic patches deal 3 damage per tick and last 1.75 seconds.</span></div></div>
-            <div class="tutorial-card"><div class="tutorial-sprite">${tutorialCandyCaneIcon()}</div><div><strong>Candy Cane</strong><span>Replaces cheese and restores 50 health.</span></div></div>
+            <div class="tutorial-card"><div class="tutorial-sprite">${tutorialFrostfallGloopIcon()}</div><div><strong>Frostfall Basic Gloop</strong><span>Basic Gloops become icy blue and leave slippery ice slime. Walking over it makes you slide and makes stopping and turning harder.</span></div></div>
+            <div class="tutorial-card"><div class="tutorial-sprite">${tutorialToxicTrailIcon()}</div><div><strong>Ice Slime</strong><span>Pale-blue ice patches make your movement slippery for a short time.</span></div></div>
+            <div class="tutorial-card"><div class="tutorial-sprite">${tutorialCandyCaneIcon()}</div><div><strong>Present</strong><span>Replaces cheese and restores 50 health. A rare 2% chance is a Jack-in-the-box that takes 30 health.</span></div></div>
           </div>
 
           <h2>🛒 Shop & upgrades</h2>
@@ -1211,7 +1190,7 @@
           <div class="preview-enemy">
             <span class="gloop-icon"
                   style="background:${enemyTypes[enemy.type].color}"></span>
-            <span>${escapeHtml(selectedMode === "Apocalypse" && enemy.type === "normal" ? "Corrupted Gloop" : enemyNames[enemy.type])} × ${enemy.count}</span>
+            <span>${escapeHtml(selectedMode === "Frostfall" && enemy.type === "normal" ? "Frostfall Basic Gloop" : enemyNames[enemy.type])} × ${enemy.count}</span>
           </div>
         `).join("")}
       `;
@@ -1220,15 +1199,15 @@
     function addBurst(x, y, color = "#f5d741", amount = 10, size = 4) {
       for (let i = 0; i < amount; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 45 + Math.random() * 170;
+        const speed = 70 + Math.random() * 220;
         visualEffects.push({
           x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          life: 0.25 + Math.random() * 0.35,
-          maxLife: 0.6,
+          life: 0.35 + Math.random() * 0.45,
+          maxLife: 0.8,
           color,
-          size: size * (0.6 + Math.random() * 0.9)
+          size: size * (0.85 + Math.random() * 1.25)
         });
       }
     }
@@ -1277,8 +1256,8 @@
         dashTime: 0,
         dashVx: 0,
         dashVy: 0,
-        // Only basic Gloops are corrupted in Apocalypse Mode.
-        isCorrupted: selectedMode === "Apocalypse" && kind === "normal",
+        // Only basic Gloops are frosted in Frostfall Mode.
+        isFrostfall: selectedMode === "Frostfall" && kind === "normal",
         trailTimer: 0.15 + Math.random() * 0.2
       };
 
@@ -1373,9 +1352,9 @@
       slashEffects = [];
       coins = [];
       cheeses = [];
-      toxicTrails = [];
+      iceTrails = [];
       visualEffects = [];
-      apocalypseTrailDamageCooldown = 0;
+      iceSlipCooldown = 0;
       wave = 1;
       waveTimer = waveDuration;
       enemiesRemaining = 0;
@@ -1418,6 +1397,8 @@
         y: (bounds.top + bounds.bottom) / 2,
         size: 28,
         speed: 260,
+        moveVx: 0,
+        moveVy: 0,
         hp: 120,
         maxHp: 120,
         dashCooldown: 0,
@@ -1861,7 +1842,7 @@
       if (index === -1) return;
 
       enemies.splice(index, 1);
-      addBurst(enemy.x, enemy.y, enemyTypes[enemy.type].color, isOverlord(enemy) ? 26 : 10, isOverlord(enemy) ? 6 : 3);
+      addBurst(enemy.x, enemy.y, enemyTypes[enemy.type].color, isOverlord(enemy) ? 34 : 16, isOverlord(enemy) ? 7 : 4);
 
       if (!enemy.hypnotized && !enemy.countedAsDefeated) {
         markEnemyDefeatedForWave(enemy);
@@ -1874,7 +1855,7 @@
       coins.push({ x: enemy.x, y: enemy.y, value: dropAmount, life: 20 });
 
       if (Math.random() < 0.05) {
-        cheeses.push({ x: enemy.x, y: enemy.y, life: 18 });
+        cheeses.push({ x: enemy.x, y: enemy.y, life: 18, isJackInTheBox: selectedMode === "Frostfall" && Math.random() < 0.02 });
       }
 
       if (enemy.type === "tank" && !suppressTankSplit) {
@@ -2069,10 +2050,10 @@
         addBurst(player.x, player.y, "#ff6a32", 3, 2);
       }
       playerDamageCooldown = Math.max(0, playerDamageCooldown - dt);
-      apocalypseTrailDamageCooldown = Math.max(0, apocalypseTrailDamageCooldown - dt);
-      for (const trail of [...toxicTrails]) {
+      iceSlipCooldown = Math.max(0, iceSlipCooldown - dt);
+      for (const trail of [...iceTrails]) {
         trail.life -= dt;
-        if (trail.life <= 0) toxicTrails.splice(toxicTrails.indexOf(trail), 1);
+        if (trail.life <= 0) iceTrails.splice(iceTrails.indexOf(trail), 1);
       }
       for (const slash of [...slashEffects]) {
         slash.life -= dt;
@@ -2100,13 +2081,35 @@
       player.magnetismPotionCooldown = Math.max(0, player.magnetismPotionCooldown - dt);
       player.magnetismPotionTime = Math.max(0, player.magnetismPotionTime - dt);
       if (player.dashTime > 0) {
+        player.moveVx = 0; player.moveVy = 0;
         player.x += player.dashVx * dt;
         player.y += player.dashVy * dt;
-      } else if (horizontal || vertical) {
-        const length = Math.hypot(horizontal, vertical);
+      } else {
+        const onIce = selectedMode === "Frostfall" && iceTrails.some(patch =>
+          Math.hypot(player.x - patch.x, player.y - patch.y) <= (patch.radius || 85) + player.size * 0.28
+        );
+        const length = Math.hypot(horizontal, vertical) || 1;
         const slow = (slowTimer > 0 ? 0.5 : 1) * (selectedMap === "Antarctic Whiteout" ? 0.78 : 1) * (blizzardActive && selectedMap === "Antarctic Whiteout" ? 0.68 : 1);
-        player.x += horizontal / length * player.speed * slow * dt;
-        player.y += vertical / length * player.speed * slow * dt;
+        if (onIce) {
+          // Low traction: accelerate slowly, keep momentum, and turn less responsively.
+          const acceleration = 560 * slow;
+          player.moveVx += (horizontal / length) * acceleration * dt;
+          player.moveVy += (vertical / length) * acceleration * dt;
+          const maxSpeed = player.speed * slow;
+          const speedNow = Math.hypot(player.moveVx, player.moveVy);
+          if (speedNow > maxSpeed) { player.moveVx *= maxSpeed / speedNow; player.moveVy *= maxSpeed / speedNow; }
+          if (!horizontal && !vertical) {
+            const friction = Math.exp(-0.72 * dt);
+            player.moveVx *= friction; player.moveVy *= friction;
+          }
+          player.x += player.moveVx * dt;
+          player.y += player.moveVy * dt;
+        } else {
+          player.moveVx = horizontal ? horizontal / length * player.speed * slow : 0;
+          player.moveVy = vertical ? vertical / length * player.speed * slow : 0;
+          player.x += player.moveVx * dt;
+          player.y += player.moveVy * dt;
+        }
       }
 
       const playerHalf = player.size / 2;
@@ -2169,7 +2172,7 @@
         }
       }
 
-      if (selectedMap === "Toxic Factory") {
+      if (selectedMap === "Frostfall Snowfield") {
         for (const cloud of gasClouds) {
           cloud.x += cloud.vx * dt; cloud.y += cloud.vy * dt;
           if (cloud.x < bounds.left + cloud.radius || cloud.x > bounds.right - cloud.radius) cloud.vx *= -1;
@@ -2451,11 +2454,11 @@
           enemy.y += dy / distance * speed * dt;
         }
 
-        // In Apocalypse Mode, corrupted basic Gloops periodically leave damaging trails.
-        if (selectedMode === "Apocalypse" && enemy.isCorrupted) {
+        // In Frostfall Mode, frosted basic Gloops periodically leave slippery ice slime.
+        if (selectedMode === "Frostfall" && enemy.isFrostfall) {
           enemy.trailTimer -= dt;
           if (enemy.trailTimer <= 0) {
-            toxicTrails.push({ x: enemy.x, y: enemy.y, life: 1.75, maxLife: 1.75 });
+            iceTrails.push({ x: enemy.x, y: enemy.y, life: 3.2, maxLife: 3.2, radius: 85 });
             enemy.trailTimer = 0.32;
           }
         }
@@ -2493,15 +2496,7 @@
         }
       }
 
-      if (selectedMode === "Apocalypse" && apocalypseTrailDamageCooldown <= 0) {
-        const standingInToxicTrail = toxicTrails.some(trail =>
-          Math.hypot(player.x - trail.x, player.y - trail.y) < player.size / 2 + 10
-        );
-        if (standingInToxicTrail) {
-          takePlayerDamage(3);
-          apocalypseTrailDamageCooldown = 0.5;
-        }
-      }
+      iceSlipCooldown = Math.max(0, iceSlipCooldown - dt);
 
       mergeTouchingMergers();
 
@@ -2534,8 +2529,14 @@
         cheese.life -= dt;
 
         if (Math.hypot(player.x - cheese.x, player.y - cheese.y) < player.size / 2 + 14) {
-          const healingAmount = selectedMode === "Apocalypse" ? 50 : 30;
-          player.hp = Math.min(player.maxHp, player.hp + healingAmount);
+          if (selectedMode === "Frostfall" && cheese.isJackInTheBox) {
+            takePlayerDamage(30);
+            addBurst(cheese.x, cheese.y, "#ff5a73", 18, 5);
+          } else {
+            const healingAmount = selectedMode === "Frostfall" ? 50 : 30;
+            player.hp = Math.min(player.maxHp, player.hp + healingAmount);
+            addBurst(cheese.x, cheese.y, selectedMode === "Frostfall" ? "#b8eaff" : "#ffe34d", 10, 3);
+          }
           cheeses.splice(cheeses.indexOf(cheese), 1);
         } else if (cheese.life <= 0) {
           cheeses.splice(cheeses.indexOf(cheese), 1);
@@ -2619,14 +2620,14 @@
     }
 
     function draw() {
-      const mapBackground = selectedMap === "Antarctic Whiteout" ? "#b9d8e8" : selectedMap === "Toxic Factory" ? "#354b32" : selectedMap === "Meteorite Mayhem" ? "#51433c" : selectedMode === "Apocalypse" ? "#252033" : "#5c9b41";
+      const mapBackground = selectedMap === "Antarctic Whiteout" ? "#b9d8e8" : selectedMap === "Frostfall Snowfield" ? "#d5edf7" : selectedMap === "Meteorite Mayhem" ? "#51433c" : selectedMode === "Frostfall" ? "#e3f5fb" : "#5c9b41";
       ctx.fillStyle = mapBackground;
       ctx.fillRect(0, 0, W, H);
 
       // v1.1.2 arena polish: a subtle grid and deterministic floor details improve depth without affecting gameplay.
       ctx.save();
-      ctx.globalAlpha = selectedMode === "Apocalypse" ? 0.12 : 0.10;
-      ctx.strokeStyle = selectedMap === "Antarctic Whiteout" ? "#effaff" : selectedMap === "Toxic Factory" ? "#9bd36b" : selectedMap === "Meteorite Mayhem" ? "#a78d7b" : selectedMode === "Apocalypse" ? "#b98bda" : "#d8f0b0";
+      ctx.globalAlpha = selectedMode === "Frostfall" ? 0.12 : 0.10;
+      ctx.strokeStyle = selectedMap === "Antarctic Whiteout" ? "#effaff" : selectedMap === "Frostfall Snowfield" ? "#a5d9ed" : selectedMap === "Meteorite Mayhem" ? "#a78d7b" : selectedMode === "Frostfall" ? "#9ed8ee" : "#d8f0b0";
       ctx.lineWidth = 1;
       for (let gx = bounds.left + 25; gx < bounds.right; gx += 50) {
         ctx.beginPath(); ctx.moveTo(gx, bounds.top); ctx.lineTo(gx, bounds.bottom); ctx.stroke();
@@ -2637,21 +2638,21 @@
       for (let i = 0; i < 34; i++) {
         const px = bounds.left + 18 + ((i * 137) % (bounds.right - bounds.left - 36));
         const py = bounds.top + 18 + ((i * 83) % (bounds.bottom - bounds.top - 36));
-        ctx.fillStyle = i % 3 === 0 ? "#203c1e" : selectedMode === "Apocalypse" ? "#8c64a8" : "#d4eaa0";
+        ctx.fillStyle = i % 3 === 0 ? "#203c1e" : selectedMode === "Frostfall" ? "#c4eaf8" : "#d4eaa0";
         ctx.beginPath();
         ctx.ellipse(px, py, 2 + (i % 3), 1.5 + (i % 2), i * 0.31, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
 
-      if (selectedMode === "Apocalypse") {
-        // Subtle toxic patches give the special mode a different atmosphere.
+      if (selectedMode === "Frostfall") {
+        // Subtle icy patches give the special mode a different atmosphere.
         ctx.save();
         ctx.globalAlpha = 0.24;
         for (let i = 0; i < 9; i++) {
           const px = 70 + ((i * 137) % (W - 140));
           const py = 100 + ((i * 83) % (H - 150));
-          ctx.fillStyle = i % 2 ? "#71358c" : "#78d936";
+          ctx.fillStyle = i % 2 ? "#a8e7f8" : "#e8f8ff";
           ctx.beginPath();
           ctx.ellipse(px, py, 22 + (i % 3) * 7, 10 + (i % 4) * 3, i * 0.4, 0, Math.PI * 2);
           ctx.fill();
@@ -2660,14 +2661,14 @@
       }
 
 
-      if (selectedMap === "Toxic Factory") {
+      if (selectedMap === "Frostfall Snowfield") {
         ctx.save();
-        for (const cloud of gasClouds) {
-          const gradient = ctx.createRadialGradient(cloud.x, cloud.y, 5, cloud.x, cloud.y, cloud.radius);
-          gradient.addColorStop(0, "rgba(125,235,45,.58)");
-          gradient.addColorStop(1, "rgba(74,170,35,.04)");
-          ctx.fillStyle = gradient;
-          ctx.beginPath(); ctx.arc(cloud.x, cloud.y, cloud.radius, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = "#ffffff";
+        for (let i = 0; i < 48; i++) {
+          const sx = (i * 97 + Math.floor(performance.now() / 70)) % W;
+          const sy = (i * 61 + Math.floor(performance.now() / 110)) % H;
+          ctx.beginPath(); ctx.arc(sx, sy, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
       }
@@ -2706,10 +2707,10 @@
       drawText("GLOOP SURVIVAL", 18, 37, "#f5d741");
 
       if (player) {
-        drawText(`Mode: ${selectedMode}`, 250, 37, selectedMode === "Apocalypse" ? "#c879ff" : "#ffe978", 16);
+        drawText(`Mode: ${selectedMode}`, 250, 37, selectedMode === "Frostfall" ? "#8ed8f4" : "#ffe978", 16);
         drawText(`Map: ${selectedMap}`, 390, 37, "#f5f5f5", 14);
-        if (selectedMode === "Apocalypse") {
-          drawText("SEASON 1", 250, 53, "#a9ff62", 11);
+        if (selectedMode === "Frostfall") {
+          drawText("SEASON 2", 250, 53, "#b8edff", 11);
         }
         drawText(`Wave: ${wave}`, 555, 37);
         drawText(`Time: ${Math.ceil(waveTimer)}s`, 625, 37, "#ffe978");
@@ -2733,16 +2734,22 @@
         }
       }
 
-      for (const trail of toxicTrails) {
+      for (const trail of iceTrails) {
         const fade = Math.max(0, Math.min(1, trail.life / trail.maxLife));
         ctx.save();
-        ctx.globalAlpha = 0.18 + fade * 0.35;
-        ctx.fillStyle = "#9bff43";
-        ctx.strokeStyle = "#c7ff75";
+        ctx.globalAlpha = 0.20 + fade * 0.42;
+        ctx.fillStyle = "#b9f2ff";
+        ctx.strokeStyle = "#e8fbff";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.ellipse(trail.x, trail.y, 18, 11, 0.25, 0, Math.PI * 2);
+        ctx.ellipse(trail.x, trail.y, trail.radius || 85, 52, 0.25, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
+        ctx.globalAlpha *= 0.75;
+        ctx.strokeStyle = "#80dfff";
+        ctx.beginPath();
+        ctx.moveTo(trail.x - 8, trail.y - 4); ctx.lineTo(trail.x + 8, trail.y + 3);
+        ctx.moveTo(trail.x + 4, trail.y - 8); ctx.lineTo(trail.x - 4, trail.y + 8);
         ctx.stroke();
         ctx.restore();
       }
@@ -2759,8 +2766,25 @@
       }
 
       for (const cheese of cheeses) {
-        if (selectedMode === "Apocalypse") {
-          // Candy cane pickup: striped stick replacing cheese in Apocalypse Mode.
+        if (selectedMode === "Frostfall") {
+          // Presents replace cheese in Frostfall. The rare trap is a jack-in-the-box.
+          ctx.save();
+          ctx.translate(cheese.x, cheese.y);
+          if (cheese.isJackInTheBox) {
+            ctx.fillStyle = "#ffcf5a";
+            ctx.fillRect(-10, -8, 20, 20);
+            ctx.strokeStyle = "#a64d24"; ctx.lineWidth = 2; ctx.strokeRect(-10, -8, 20, 20);
+            ctx.fillStyle = "#ff476b"; ctx.fillRect(-3, -8, 6, 20); ctx.fillRect(-10, 0, 20, 5);
+            ctx.fillStyle = "#fff1a5"; ctx.beginPath(); ctx.arc(0, -12, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#a64d24"; ctx.beginPath(); ctx.arc(-3, -13, 1.5, 0, Math.PI * 2); ctx.arc(3, -13, 1.5, 0, Math.PI * 2); ctx.fill();
+            drawText("!", 0, -19, "#ff476b", 14, "center");
+          } else {
+            ctx.fillStyle = "#e84458"; ctx.fillRect(-12, -10, 24, 22);
+            ctx.strokeStyle = "#fff3e8"; ctx.lineWidth = 2; ctx.strokeRect(-12, -10, 24, 22);
+            ctx.fillStyle = "#f6d64a"; ctx.fillRect(-4, -10, 8, 22); ctx.fillRect(-12, -2, 24, 6);
+            ctx.fillStyle = "#f6d64a"; ctx.beginPath(); ctx.arc(0, -12, 7, 0, Math.PI * 2); ctx.arc(-5, -14, 4, 0, Math.PI * 2); ctx.arc(5, -14, 4, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
           ctx.save();
           ctx.translate(cheese.x, cheese.y);
           ctx.rotate(-0.55);
@@ -2809,9 +2833,12 @@
         ctx.save();
         ctx.globalAlpha = Math.max(0, effect.life / effect.maxLife);
         ctx.fillStyle = effect.color;
+        ctx.shadowColor = effect.color;
+        ctx.shadowBlur = 12;
         ctx.beginPath();
         ctx.arc(effect.x, effect.y, effect.size, 0, Math.PI * 2);
         ctx.fill();
+        ctx.shadowBlur = 0;
         ctx.restore();
       }
 
@@ -2917,8 +2944,8 @@
         }
         const color = enemy.hypnotized
           ? "#a438d1"
-          : enemy.isCorrupted
-            ? "#5a286f"
+          : enemy.isFrostfall
+            ? "#79d9f5"
             : enemyTypes[enemy.type].color;
         const overlord = isOverlord(enemy);
 
@@ -2942,11 +2969,11 @@
           ctx.arc(enemy.x, enemy.y, radius, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.strokeStyle = enemy.isCorrupted ? "#a9ff48" : enemy.hypnotized || overlord ? "#f5d741" : "#141914";
-          ctx.lineWidth = enemy.isCorrupted || overlord ? 4 : 2;
+          ctx.strokeStyle = enemy.isFrostfall ? "#effcff" : enemy.hypnotized || overlord ? "#f5d741" : "#141914";
+          ctx.lineWidth = enemy.isFrostfall || overlord ? 4 : 2;
           ctx.stroke();
-          if (enemy.isCorrupted) {
-            drawText("☣", enemy.x, enemy.y + 6, "#baff65", 15, "center");
+          if (enemy.isFrostfall) {
+            drawText("❄", enemy.x, enemy.y + 6, "#effcff", 15, "center");
           }
           if (["bossOvercharged", "bossRusherOvercharged", "bossIceOvercharged", "bossFlameOvercharged", "bossPoisonOvercharged", "finalBossOvercharged"].includes(enemy.type)) {
             drawText("★", enemy.x, enemy.y + 12, "#fff0ff", 42, "center");
