@@ -804,8 +804,6 @@
     let blizzardTimer = 0;
     let blizzardActive = false;
     let blizzardNext = 0;
-    let gasClouds = [];
-    let gasExposureTick = 0;
     let previewWaveNumber = 0;
     let previewEnemies = [];
     let activeWaveEnemies = [];
@@ -1374,17 +1372,6 @@
       blizzardActive = false;
       blizzardTimer = 0;
       blizzardNext = 18 + Math.random() * 22;
-      gasExposureTick = 0;
-      gasClouds = Array.from({ length: 5 }, () => {
-        const radius = 105 + Math.random() * 55;
-        return {
-          x: bounds.left + radius + Math.random() * (bounds.right - bounds.left - radius * 2),
-          y: bounds.top + radius + Math.random() * (bounds.bottom - bounds.top - radius * 2),
-          radius,
-          vx: (Math.random() - 0.5) * 36,
-          vy: (Math.random() - 0.5) * 36
-        };
-      });
 
       runWeapons = ["Pistol"];
       weaponLevels = { Pistol: 1 };
@@ -1408,8 +1395,6 @@
         healthPotionCooldown: 0,
         magnetismPotionCooldown: 0,
         magnetismPotionTime: 0,
-        gasExposure: 0,
-        gasDamageTick: 0
       };
 
       previewWaveNumber = 1;
@@ -2172,39 +2157,6 @@
         }
       }
 
-      if (selectedMap === "Frostfall Snowfield") {
-        for (const cloud of gasClouds) {
-          cloud.x += cloud.vx * dt; cloud.y += cloud.vy * dt;
-          if (cloud.x < bounds.left + cloud.radius || cloud.x > bounds.right - cloud.radius) cloud.vx *= -1;
-          if (cloud.y < bounds.top + cloud.radius || cloud.y > bounds.bottom - cloud.radius) cloud.vy *= -1;
-          cloud.x = Math.max(bounds.left + cloud.radius, Math.min(bounds.right - cloud.radius, cloud.x));
-          cloud.y = Math.max(bounds.top + cloud.radius, Math.min(bounds.bottom - cloud.radius, cloud.y));
-        }
-        const inGas = (thing) => gasClouds.some(cloud => Math.hypot(thing.x - cloud.x, thing.y - cloud.y) < cloud.radius);
-        if (inGas(player)) {
-          player.gasExposure = Math.min(20, (player.gasExposure || 0) + dt);
-          player.gasDamageTick = (player.gasDamageTick || 0) - dt;
-          if (player.gasDamageTick <= 0) {
-            takePlayerDamage(2 + player.gasExposure * 1.2);
-            player.gasDamageTick = 0.5;
-          }
-        } else {
-          player.gasExposure = Math.max(0, (player.gasExposure || 0) - dt * 0.65);
-        }
-        for (const enemy of [...enemies]) {
-          if (inGas(enemy)) {
-            enemy.gasExposure = Math.min(20, (enemy.gasExposure || 0) + dt);
-            enemy.gasDamageTick = (enemy.gasDamageTick || 0) - dt;
-            if (enemy.gasDamageTick <= 0) {
-              enemy.hp -= 2 + enemy.gasExposure * 1.2;
-              enemy.gasDamageTick = 0.5;
-              if (enemy.hp <= 0) killEnemy(enemy);
-            }
-          } else {
-            enemy.gasExposure = Math.max(0, (enemy.gasExposure || 0) - dt * 0.65);
-          }
-        }
-      }
 
       for (let slot = 0; slot < 2; slot++) {
         cooldowns[slot] = Math.max(0, cooldowns[slot] - dt);
